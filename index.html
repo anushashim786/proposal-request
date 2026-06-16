@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Eraj Begum 💖</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Floating Hearts Container -->
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <div class="wrapper">
+
+        <!-- SCREEN 1: THE PROPOSAL -->
+        <div id="screen1" class="card active">
+            <img src="./image/shy.jpg" class="kitty-sticker" alt="Hello Kitty Wave">
+            <h1>Eraj begum kia ap meray sath date par jaogi? 🌹✨</h1>
+            <div class="btn-group">
+                <button class="btn yes-btn" onclick="showScreen(2)">Yes! 💖</button>
+                <button class="btn no-btn" id="noBtn" onmouseover="runAwayNo()" onclick="runAwayNo()">No 😢</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 2: SACH MEIN? -->
+        <div id="screen2" class="card">
+            <img src="./image/shy 2.gif" class="kitty-sticker" alt="Hello Kitty Shy">
+            <div class="pink-glow-box">
+                <h2>Sach me jana chati begum eraj? 🥰👉👈</h2>
+            </div>
+            <button class="btn ok-btn" onclick="showScreen(3)">Okay! 💖</button>
+        </div>
+
+        <!-- SCREEN 3: DATE & TIME PICKER -->
+        <div id="screen3" class="card">
+            <img src="./image/write.jpeg" class="kitty-sticker" alt="Hello Kitty Writing">
+            <h2>Tum kab free hogi? 🗓️⏰</h2>
+            <p class="sub-text">Begum, apni marzi ka din aur time set karo:</p>
+
+            <div class="inputs-container">
+                <div class="input-field">
+                    <label>Select Date:</label>
+                    <input type="date" id="dateInput">
+                </div>
+                <div class="input-field">
+                    <label>Select Time:</label>
+                    <input type="time" id="timeInput">
+                </div>
+            </div>
+
+            <button class="btn ok-btn" onclick="saveDateTime()">Set the Date 🎯</button>
+        </div>
+
+        <!-- SCREEN 4: MEAL SELECTION -->
+        <div id="screen4" class="card">
+            <img src="./image/eat.avif" class="kitty-sticker" alt="Hello Kitty Eating">
+            <h2>Begum to ap khanay ma kia khana pasand karogi? 🍔🍛</h2>
+
+            <div class="food-grid">
+                <div class="food-card" onclick="selectFood(this, 'Biryani')">
+                    <img src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=400" alt="Biryani">
+                    <h3>Biryani 🍛</h3>
+                </div>
+                <div class="food-card" onclick="selectFood(this, 'Chowmein')">
+                    <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=400" alt="Chowmein">
+                    <h3>Chowmein 🍜</h3>
+                </div>
+                <div class="food-card" onclick="selectFood(this, 'Chicken Roll')">
+                    <img src="./image/roll.jpeg" alt="Chicken Roll">
+                    <h3>Chicken Roll 🌯</h3>
+                </div>
+                <div class="food-card" onclick="selectFood(this, 'Burger')">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400" alt="Burger">
+                    <h3>Burger 🍔</h3>
+                </div>
+            </div>
+
+            <button class="btn ok-btn disabled" id="foodSubmitBtn" onclick="showFinalScreen()" disabled>This One!
+                💖</button>
+        </div>
+
+        <!-- SCREEN 5: THE FINAL SUMMARY -->
+        <div id="screen5" class="card">
+            <img src="./image/wave.jpeg" class="kitty-sticker" alt="Hello Kitty Love">
+            <div class="final-box">
+                <h1 class="blink-love">Thek ha begum miltayn hen! 😍❤️</h1>
+                <p id="finalMessage" class="final-text"></p>
+            </div>
+            <div class="kitty-footer-stickers">✨ 🎀 🍓 🎀 ✨</div>
+        </div>
+
+    </div>
+
+    <script>
+        let selectedDate = "";
+        let selectedTime = "";
+        let selectedMeal = "";
+
+        function showScreen(screenNum) {
+            document.querySelectorAll('.card').forEach(card => card.classList.remove('active'));
+            document.getElementById(`screen${screenNum}`).classList.add('active');
+            if (screenNum === 5) {
+                startHeartRain();
+            }
+        }
+
+        function runAwayNo() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth - 60);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight - 60);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function saveDateTime() {
+            const date = document.getElementById('dateInput').value;
+            const time = document.getElementById('timeInput').value;
+
+            if (!date || !time) {
+                alert("Begum! Date aur Time to select karo please! 🥺");
+                return;
+            }
+
+            // Format date slightly better
+            const dateObj = new Date(date);
+            selectedDate = dateObj.toLocaleDateString('en-GB'); // DD/MM/YYYY
+            selectedTime = time;
+            showScreen(4);
+        }
+
+        function selectFood(element, foodName) {
+            document.querySelectorAll('.food-card').forEach(item => item.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedMeal = foodName;
+
+            const submitBtn = document.getElementById('foodSubmitBtn');
+            submitBtn.removeAttribute('disabled');
+            submitBtn.classList.remove('disabled');
+        }
+
+        function showFinalScreen() {
+            const msg = `Miltayn hen <strong>${selectedDate}</strong> ko <strong>${selectedTime}</strong> bje... Phir sath ma khayengy <strong>${selectedMeal}</strong>! 🤤✨`;
+            document.getElementById('finalMessage').innerHTML = msg;
+            showScreen(5);
+        }
+
+        function startHeartRain() {
+            const container = document.getElementById('heartsBg');
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('falling-heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                container.appendChild(heart);
+
+                setTimeout(() => heart.remove(), 4000);
+            }, 150);
+        }
+    </script>
+</body>
+
+</html>
